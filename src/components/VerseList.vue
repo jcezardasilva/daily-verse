@@ -3,7 +3,7 @@
     <div class="container d-flex justify-content-center">
         <div class="parameter ms-1 me-1">
             <label>Data Inicial</label>
-            <input type="date" class="form-control" @input="setDate">
+            <input type="date" class="form-control" v-model="dateValue">
         </div>
         <div class="parameter ms-1 me-1">
             <label>Quantidade</label>
@@ -34,7 +34,7 @@
     </div>
     
     <div class="verses d-flex flex-wrap w-100 justify-content-center">
-        <VerseCard class="verse" v-for="(item,index) in verses" :key="index" :text="item.text" :source="item.source" :date="addDays(date,index)"/>
+        <VerseCard class="verse" v-for="(item,index) in verses" :key="index" :text="item.text" :source="item.source" :date="item.date"/>
     </div>
     
 </div>
@@ -49,16 +49,19 @@ export default {
     data() {
         return {
             verses: new Array<Verse>(),
-            date: new Date(),
             qtd: 6,
-            inputFile: false
+            inputFile: false,
+            dateValue: ""
         };
+    },
+    mounted(){
+        this.dateValue = this.toISOStringDate(this.getNextMonday(new Date()));
     },
     methods: {
         async get() {
             const verses = await getVerses(this.qtd);
             this.verses = verses.map((verse,index) => {
-                verse.date = this.addDays(this.date,index);
+                verse.date = this.addDays(new Date(this.dateValue),index);
                 return verse;
             });
         },
@@ -76,19 +79,25 @@ export default {
             };
             reader.readAsText(event.target.files[0]);
         },
-        setDate(event:Event){
-            const {target} = event;
-            this.date = new Date((target as HTMLInputElement).value);
-        },
         setQtd(event:Event){
             const {target} = event;
             this.qtd = parseInt((target as HTMLInputElement).value);
+        },
+        getNextMonday(date: Date) : Date{
+            if(date.getDay()==1)
+            {
+                return date;
+            }
+            return this.getNextMonday(this.addDays(date,1));
         },
         addDays(date:Date,days:number){
             let ndate = new Date(date.valueOf());
             ndate.setUTCHours(23);
             ndate.setDate(ndate.getDate() + days);
             return ndate;
+        },
+        toISOStringDate(date: Date){
+            return date.toISOString().slice(0,10);
         }
     },
     components: { VerseCard }

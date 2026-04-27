@@ -25,8 +25,8 @@ app.get('/api', async function (req, res) {
   res.json(output);
 })
 
-app.listen(8000, function () {
-  console.log('listening: http://localhost:8000')
+app.listen(8080, function () {
+  console.log('listening: http://localhost:8080')
 })
 
 function parseText(text){
