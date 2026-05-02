@@ -1,5 +1,5 @@
 import { Composition } from "remotion";
-import { Video } from "./Video";
+import { Video } from "./themes/CafeVideo/Video";
 
 const calcDuration = ({ props }: { props: { text: string } }) => {
   const words = props.text.trim().split(/\s+/).length;
