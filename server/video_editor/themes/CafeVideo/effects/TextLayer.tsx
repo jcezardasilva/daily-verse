@@ -1,15 +1,8 @@
-import { interpolate, spring } from "remotion";
+import { interpolate } from "remotion";
 
-type TextLayerProps = { text: string; frame: number };
+type TextLayerProps = { text: string; frame: number; translateY: number };
 
-export const TextLayer = ({ text, frame }: TextLayerProps) => {
-  const textSpring = spring({
-    frame,
-    fps: 30,
-    config: { damping: 12, stiffness: 100 },
-  });
-
-  const translateY = interpolate(textSpring, [0, 1], [80, 0]);
+export const TextLayer = ({ text, frame, translateY }: TextLayerProps) => {
   const opacity = interpolate(frame, [0, 25], [0, 1]);
 
   return (

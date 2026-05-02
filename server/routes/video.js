@@ -1,10 +1,9 @@
 import { Router } from "express";
 import path from "path";
 import { randomUUID } from "crypto";
-import { renderVideo, createJob, getJob } from "../services/videoService.js";
+import { renderVideo, createJob, getJob, VIDEOS_DIR } from "../services/videoService.js";
 
 const router = Router();
-const VIDEOS_DIR = path.resolve("public/videos");
 
 router.post("/sync", async (req, res) => {
   const { text } = req.body;

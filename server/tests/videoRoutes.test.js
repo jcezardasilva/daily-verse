@@ -7,6 +7,7 @@ vi.mock('../services/videoService.js', () => ({
   renderVideo: vi.fn().mockResolvedValue('/tmp/out.mp4'),
   createJob: vi.fn().mockReturnValue({ jobId: 'mock-job-id', status: 'pending' }),
   getJob: vi.fn(),
+  VIDEOS_DIR: '/tmp/videos',
 }));
 
 const videoRouter = (await import('../routes/video.js')).default;

@@ -3,6 +3,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
   interpolate,
+  spring,
   staticFile,
 } from "remotion";
 import { Overlay } from "./effects/Overlay";
@@ -13,12 +14,19 @@ import { TextLayer } from "./effects/TextLayer";
 
 export const Video = ({ text }: { text: string }) => {
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
+  const { durationInFrames, fps } = useVideoConfig();
 
   const scale = interpolate(frame, [0, durationInFrames], [1, 1.08], {
     extrapolateRight: "clamp",
   });
   const lightPulse = 0.95 + Math.sin(frame * 0.05) * 0.05;
+
+  const textSpring = spring({
+    frame,
+    fps,
+    config: { damping: 12, stiffness: 100 },
+  });
+  const textTranslateY = interpolate(textSpring, [0, 1], [80, 0]);
 
   return (
     <AbsoluteFill
@@ -34,7 +42,7 @@ export const Video = ({ text }: { text: string }) => {
       <Steam frame={frame} durationInFrames={durationInFrames} />
       <Particles frame={frame} />
       <Hearts frame={frame} durationInFrames={durationInFrames} />
-      <TextLayer text={text} frame={frame} />
+      <TextLayer text={text} frame={frame} translateY={textTranslateY} />
     </AbsoluteFill>
   );
 };

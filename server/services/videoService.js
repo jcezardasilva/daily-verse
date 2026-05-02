@@ -4,7 +4,7 @@ import { mkdirSync } from "fs";
 import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
 
-const VIDEOS_DIR = path.resolve("public/videos");
+export const VIDEOS_DIR = path.resolve("public/videos");
 mkdirSync(VIDEOS_DIR, { recursive: true });
 
 const jobs = new Map();
