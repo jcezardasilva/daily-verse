@@ -3,21 +3,21 @@ import jsdom from "jsdom";
 import bodyParser from 'body-parser';
 import express from "express";
 import cors from "cors";
+import path from "path";
+import videoRoutes from "./routes/video.js";
 
 var app = express()
 
 const apiUrl = 'https://dailyverses.net/get/random?language=nvi-pt';
 
-
-// parse application/x-www-form-urlencoded
 app.use(bodyParser.urlencoded({ extended: false }))
-
-// parse application/json
 app.use(bodyParser.json())
-
 app.use(cors())
 
-app.use("/",express.static('public'))
+app.use("/", express.static('public'))
+app.use("/videos", express.static(path.resolve("public/videos")))
+app.use("/api/video", videoRoutes)
+
 app.get('/api', async function (req, res) {
     const qtd = req?.query?.qtd || 1;
     const response = await getVerses(qtd);
