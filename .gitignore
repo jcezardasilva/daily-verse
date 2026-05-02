@@ -29,3 +29,6 @@ dist-ssr
 
 
 **/*.mp4
+
+# Git worktrees
+.worktrees/
