@@ -173,7 +173,7 @@ export const Video = ({ text }: { text: string }) => {
       >
         <div
           style={{
-            backgroundColor: "rgba(245, 232, 200, 0.92)",
+            backgroundColor: "rgba(245, 239, 226, 0.92)",
             borderRadius: "12px 40px 36px 20px / 30px 20px 40px 16px",
             padding: "40px 50px",
           }}
